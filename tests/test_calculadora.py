@@ -45,6 +45,13 @@ class TestCalculadora(unittest.TestCase):
         with self.assertRaises(ValueError):
             raiz_quadrada(-1)
 
+    def test_media(self):
+        self.assertEqual(media([6, 8, 10]), 8)
+
+    def test_media_vazia(self):
+        with self.assertRaises(ValueError):
+            media([])
+
 
 if __name__ == "__main__":
     unittest.main()
