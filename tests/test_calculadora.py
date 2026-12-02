@@ -7,6 +7,7 @@ from src.calculadora import (
     divisao,
     potencia,
     porcentagem,
+    raiz_quadrada,
 )
 
 
@@ -36,6 +37,13 @@ class TestCalculadora(unittest.TestCase):
 
     def test_soma_negativa(self):
         self.assertEqual(soma(-5, -3), -8)
+
+    def test_raiz_quadrada(self):
+        self.assertEqual(raiz_quadrada(9), 3)
+
+    def test_raiz_negativa(self):
+        with self.assertRaises(ValueError):
+            raiz_quadrada(-1)
 
 
 if __name__ == "__main__":

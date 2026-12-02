@@ -1,3 +1,6 @@
+import math
+
+
 def soma(a, b):
     return a + b
 
@@ -22,3 +25,9 @@ def potencia(a, b):
 
 def porcentagem(valor, percentual):
     return valor * percentual / 100
+
+
+def raiz_quadrada(numero):
+    if numero < 0:
+        raise ValueError("Não existe raiz real de número negativo")
+    return math.sqrt(numero)
