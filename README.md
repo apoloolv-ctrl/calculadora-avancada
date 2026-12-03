@@ -124,13 +124,18 @@ python -m flake8 src tests --max-line-length=100
 
 
 
-\## Versionamento
+## Versionamento
 
+- v1.0.0: entrega manual em produção.
+- v1.0.1: atualização da documentação.
+- v1.0.2: correção do deploy contínuo,
+  utilização do TOKEN_DEPLOY e proteção das tags.
 
+## Segurança
 
-\- v1.0.0: primeira versão estável do projeto.
-
-
+- TOKEN_DEPLOY armazenado nos GitHub Secrets.
+- Tags de versionamento protegidas por Ruleset.
+- Comparação das entregas em comparacao.txt.
 
 \## Ambientes
 
