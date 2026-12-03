@@ -8,6 +8,7 @@ from src.calculadora import (
     potencia,
     porcentagem,
     raiz_quadrada,
+    media,
 )
 
 
