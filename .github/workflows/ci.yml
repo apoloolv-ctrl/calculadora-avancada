@@ -89,11 +89,29 @@ jobs:
   deploy-production:
     name: Deploy Production
     needs: package
-    if: github.event_name == 'workflow_dispatch' && startsWith(github.ref, 'refs/tags/v')
+    if: |
+      startsWith(github.ref, 'refs/tags/v') &&
+      (
+        github.event_name == 'workflow_dispatch' ||
+        (
+          github.event_name == 'push' &&
+          github.ref != 'refs/tags/v1.0.0'
+        )
+      )
     runs-on: ubuntu-latest
     environment: production
 
     steps:
+      - name: Validar TOKEN_DEPLOY
+        env:
+          TOKEN_DEPLOY: ${{ secrets.TOKEN_DEPLOY }}
+        run: |
+          if [ -z "$TOKEN_DEPLOY" ]; then
+            echo "Erro: TOKEN_DEPLOY nao configurado"
+            exit 1
+          fi
+          echo "Secret TOKEN_DEPLOY recebido com sucesso"
+
       - uses: actions/download-artifact@v4
         with:
           name: calculadora
